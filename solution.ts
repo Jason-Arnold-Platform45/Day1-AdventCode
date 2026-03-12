@@ -1,23 +1,23 @@
 import * as fs from 'fs';
 
-const input = fs.readFileSync('input.txt', 'utf-8').trim().split('\n');
+const lines = fs.readFileSync('input.txt', 'utf-8').trim().split('\n');
 
+const CYCLE = 100;
 let position = 50;
-let zeroCount = 0;
+let zeroCrossings = 0;
 
-for (const rotation of input) {
-  const dir = rotation[0];
-  const dist = parseInt(rotation.slice(1), 10);
-  console.log(`Rotating ${dir}${dist}, current position: ${position}`);
+for (const line of lines) {
+  const dir = line[0];
+  const dist = parseInt(line.slice(1), 10);
 
   if (dir === 'R') {
-    zeroCount += Math.floor((position + dist) / 100);
-    position = (position + dist) % 100;
+    zeroCrossings += Math.floor((position + dist) / CYCLE);
+    position = (position + dist) % CYCLE;
   } else {
-    const firstHit = position === 0 ? 100 : position;
-    zeroCount += dist >= firstHit ? Math.floor((dist - firstHit) / 100) + 1 : 0;
-    position = ((position - dist) % 100 + 100) % 100;
+    const distToZero = position === 0 ? CYCLE : position;
+    zeroCrossings += dist >= distToZero ? Math.floor((dist - distToZero) / CYCLE) + 1 : 0;
+    position = ((position - dist) % CYCLE + CYCLE) % CYCLE;
   }
 }
 
-console.log('Password:', zeroCount);
+console.log('Password:', zeroCrossings);
